@@ -5,16 +5,22 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"flag"
 )
 
 func main() {
-	fmt.Println(count(os.Stdin))
+	var lines bool
+	flag.BoolVar(&lines, "l", false, "count lines")
+	flag.Parse()
+	fmt.Println(count(os.Stdin, lines))
 }
 
-func count(reader io.Reader) int {
+func count(reader io.Reader, lines bool) int {
+	fmt.Printf("lines: %v\n", lines)
 	scanner := bufio.NewScanner(reader)
-	scanner.Split(bufio.ScanWords)
-
+	if !lines {
+		scanner.Split(bufio.ScanWords)
+	}
 	wc:=0
 	for scanner.Scan() {
 		wc++
